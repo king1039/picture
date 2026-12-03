@@ -183,12 +183,49 @@ h1 span {
 }
 
 .social-card {
+  position: relative;
+  overflow: hidden;
   width: 280px;
   flex: 0 0 280px;
   margin-top: 7px;
   padding: 15px 16px 12px;
-  border: 1px solid #e8e6de;
-  background: rgba(255, 255, 255, 0.39);
+  border: 1px solid #e7d8ca;
+  border-radius: 4px 22px 4px 22px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.46), transparent 42%),
+    linear-gradient(135deg, #f3e4da 0%, #f0ebdf 56%, #e9eee4 100%);
+  box-shadow: 0 12px 30px rgba(106, 84, 66, 0.07);
+}
+
+.social-card::before,
+.social-card::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.social-card::before {
+  top: -54px;
+  right: -37px;
+  width: 118px;
+  height: 118px;
+  border: 1px solid rgba(184, 121, 109, 0.2);
+}
+
+.social-card::after {
+  bottom: -34px;
+  left: -24px;
+  width: 74px;
+  height: 74px;
+  background: rgba(194, 143, 117, 0.1);
+}
+
+.social-heading,
+.qr-list,
+.social-footnote {
+  position: relative;
+  z-index: 1;
 }
 
 .social-heading {
@@ -804,9 +841,12 @@ h1 span {
 }
 
 .social-card {
-  border-color: #e9e2d9;
-  background: rgba(255, 254, 250, 0.68);
-  box-shadow: 0 12px 35px rgba(104, 85, 67, 0.035);
+  border-color: #e7d8ca;
+  border-radius: 4px 22px 4px 22px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.46), transparent 42%),
+    linear-gradient(135deg, #f3e4da 0%, #f0ebdf 56%, #e9eee4 100%);
+  box-shadow: 0 12px 30px rgba(106, 84, 66, 0.07);
 }
 
 .gallery-section {
@@ -1101,27 +1141,26 @@ h1 span {
 
 .qr-image {
   display: block;
-  width: 78px;
-  height: 78px;
-  flex: 0 0 78px;
-  padding: 5px;
-  border: 1px solid #e9e2d9;
-  background: #fff;
+  width: 130px;
+  height: auto;
+  flex: 0 0 auto;
   object-fit: contain;
 }
 
 @media (max-width: 1000px) {
   .qr-image {
-    width: 78px;
-    height: 78px;
-    flex-basis: 78px;
+    width: 126px;
   }
 }
 
 @media (min-width: 1200px) {
   .qr-image {
-    width: 76px;
-    height: 76px;
-    flex-basis: 76px;
+    width: 140px;
+  }
+}
+
+@media (max-width: 700px) {
+  .qr-image {
+    width: 120px;
   }
 }
