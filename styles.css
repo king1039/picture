@@ -863,13 +863,6 @@ h1 span {
   }
 }
 
-.symbol-library {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .brand-mark {
   border-radius: 10px 10px 10px 3px;
   background: #bd806f;
@@ -1156,5 +1149,46 @@ h1 span {
   .masonry-grid {
     columns: 5;
     column-gap: 26px;
+  }
+}
+
+.empty-gallery {
+  min-height: 270px;
+  margin: 24px 1.6% 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 1px dashed #e6ddd3;
+  background: rgba(255, 254, 250, 0.45);
+  color: #8d8378;
+  text-align: center;
+}
+
+.empty-gallery[hidden] {
+  display: none;
+}
+
+.empty-gallery-mark {
+  color: #c38a78;
+  font-size: 23px;
+}
+
+.empty-gallery p {
+  margin: 13px 0 6px;
+  color: #5d554e;
+  font-family: var(--serif);
+  font-size: 15px;
+}
+
+.empty-gallery > span:last-child {
+  color: #aaa198;
+  font-size: 10px;
+}
+
+@media (max-width: 700px) {
+  .empty-gallery {
+    min-height: 200px;
+    margin: 18px 0 8px;
   }
 }
