@@ -24,17 +24,13 @@ artworks.forEach((artwork, index) => {
 
   const details = document.createElement("div");
   details.className = "card-details";
-  const text = document.createElement("div");
   const title = document.createElement("h3");
   title.textContent = artwork.title;
-  const caption = document.createElement("p");
-  caption.textContent = artwork.caption;
-  text.append(title, caption);
 
   const number = document.createElement("span");
   number.className = "card-number";
   number.textContent = String(index + 1).padStart(2, "0");
-  details.append(text, number);
+  details.append(title, number);
   card.append(imageButton, details);
   newArtworkCards.append(card);
 });
@@ -63,4 +59,22 @@ lightbox.addEventListener("click", (event) => {
 
 lightbox.addEventListener("close", () => {
   lightboxArt.replaceChildren();
+});
+
+document.addEventListener("contextmenu", (event) => {
+  if (event.target instanceof Element && event.target.closest(".photo-card, .lightbox, .qr-image")) {
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("dragstart", (event) => {
+  if (event.target instanceof Element && event.target.closest(".photo-card, .qr-image")) {
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && ["s", "p"].includes(event.key.toLowerCase())) {
+    event.preventDefault();
+  }
 });
